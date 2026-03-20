@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SSDB - Social Security Database Verification System - Design System
+   Professional, trust-focused, government-grade aesthetic
+   All colors in HSL format
+*/
+
+@layer base {
+  :root {
+    /* Core backgrounds */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    /* Cards and surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary - Deep Navy Blue (Trust & Authority) */
+    --primary: 215 60% 22%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary - Slate Blue */
+    --secondary: 215 20% 94%;
+    --secondary-foreground: 215 25% 25%;
+
+    /* Muted - Neutral grays */
+    --muted: 210 15% 94%;
+    --muted-foreground: 215 15% 45%;
+
+    /* Accent - Subtle Navy */
+    --accent: 215 35% 90%;
+    --accent-foreground: 215 60% 22%;
+
+    /* Status Colors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 15%;
+
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 215 60% 22%;
+
+    --radius: 0.5rem;
+
+    /* Stage indicator colors */
+    --stage-pending: 215 15% 65%;
+    --stage-active: 215 60% 50%;
+    --stage-complete: 142 76% 36%;
+    --stage-error: 0 72% 51%;
+
+    /* Sidebar */
+    --sidebar-background: 215 60% 18%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 210 40% 98%;
+    --sidebar-primary-foreground: 215 60% 22%;
+    --sidebar-accent: 215 50% 25%;
+    --sidebar-accent-foreground: 210 40% 95%;
+    --sidebar-border: 215 40% 30%;
+    --sidebar-ring: 215 60% 50%;
+
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(215 60% 22%) 0%, hsl(215 45% 35%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 98%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215 25% 15% / 0.1), 0 2px 4px -2px hsl(215 25% 15% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(215 25% 15% / 0.1), 0 4px 6px -4px hsl(215 25% 15% / 0.1);
+    --shadow-card: 0 1px 3px 0 hsl(215 25% 15% / 0.1), 0 1px 2px -1px hsl(215 25% 15% / 0.1);
+  }
+
+  /* Civil Registry Portal - Green/Emerald theme override */
+  .registry-theme {
+    --primary: 152 60% 24%;
+    --primary-foreground: 140 40% 98%;
+    --accent: 150 35% 90%;
+    --accent-foreground: 152 60% 22%;
+    --ring: 152 60% 24%;
+    --sidebar-background: 152 55% 18%;
+    --sidebar-foreground: 140 40% 95%;
+    --sidebar-primary: 140 40% 98%;
+    --sidebar-primary-foreground: 152 60% 22%;
+    --sidebar-accent: 152 45% 25%;
+    --sidebar-accent-foreground: 140 40% 95%;
+    --sidebar-border: 152 35% 30%;
+    --sidebar-ring: 152 60% 50%;
+    --gradient-hero: linear-gradient(135deg, hsl(152 60% 22%) 0%, hsl(152 45% 35%) 100%);
+  }
+
+  .dark {
+    --background: 215 30% 8%;
+    --foreground: 210 40% 95%;
+
+    --card: 215 30% 12%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 215 30% 12%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 215 60% 22%;
+
+    --secondary: 215 25% 20%;
+    --secondary-foreground: 210 40% 95%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 215 25% 22%;
+    --accent-foreground: 210 40% 95%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 85% 55%;
+    --warning-foreground: 38 92% 15%;
+
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 210 40% 70%;
+
+    --sidebar-background: 215 35% 10%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 210 40% 98%;
+    --sidebar-primary-foreground: 215 60% 22%;
+    --sidebar-accent: 215 30% 18%;
+    --sidebar-accent-foreground: 210 40% 95%;
+    --sidebar-border: 215 25% 20%;
+    --sidebar-ring: 215 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-foreground;
+  }
+}
+
+@layer components {
+  /* Government-grade button styles */
+  .btn-gov-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 
+           font-medium shadow-sm transition-all duration-200;
+  }
+
+  .btn-gov-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 
+           font-medium transition-all duration-200;
+  }
+
+  .btn-gov-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground 
+           font-medium transition-all duration-200;
+  }
+
+  /* Card styles */
+  .card-gov {
+    @apply bg-card rounded-lg border border-border shadow-sm;
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-lg border border-border;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Stage indicator base */
+  .stage-indicator {
+    @apply w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold;
+  }
+
+  .stage-pending {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .stage-active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .stage-complete {
+    @apply bg-success text-success-foreground;
+  }
+
+  .stage-error {
+    @apply bg-destructive text-destructive-foreground;
+  }
+
+  /* Trust badge */
+  .trust-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full 
+           bg-success/10 text-success text-sm font-medium;
+  }
+
+  /* Status badges */
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .status-approved {
+    @apply bg-success/10 text-success;
+  }
+
+  .status-rejected {
+    @apply bg-destructive/10 text-destructive;
+  }
+
+  .status-pending {
+    @apply bg-warning/10 text-warning;
+  }
+
+  .status-flagged {
+    @apply bg-info/10 text-info;
+  }
+
+  /* Section styles */
+  .section-header {
+    @apply text-2xl font-semibold text-foreground mb-2;
+  }
+
+  .section-description {
+    @apply text-muted-foreground leading-relaxed;
+  }
+}
+
+@layer utilities {
+  /* Government-grade focus ring */
+  .focus-gov {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  /* Secure border highlight */
+  .border-secure {
+    @apply border-l-4 border-l-success;
+  }
+
+  /* Warning border */
+  .border-warning {
+    @apply border-l-4 border-l-warning;
+  }
+
+  /* Error border */
+  .border-error {
+    @apply border-l-4 border-l-destructive;
+  }
+}
